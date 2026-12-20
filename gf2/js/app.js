@@ -223,6 +223,7 @@
     "火力": { atk: 231, hp: 519, def: 222 }
   };
   function dispatchBonus(d, key) {
+    if (dispatchOff[d.id]) return 0;
     var m = DISPATCH[arr(d.tags)[0]];
     return m ? (m[key] || 0) : 0;
   }
@@ -268,7 +269,23 @@
   function getOathState(d) { if (oathState[d.id] === undefined) oathState[d.id] = true; return !!oathState[d.id]; }
   var emblemState = {};
   function getEmblem(d) { if (emblemState[d.id] === undefined) emblemState[d.id] = true; return !!emblemState[d.id]; }
-  function getMimicryLevel(d) { return 60; }
+  var coreLevels = {}, dispatchOff = {};
+  var formation = [{id:0, level:5}, {id:0, level:5}];
+  function getMimicryLevel(d) { return coreLevels[d.id] == null ? 60 : coreLevels[d.id]; }
+  function formationHtml(id) {
+    var f = GFFormation.calc(formation);
+    var summary = '攻 / 生 / 防 +' + f.atkPct + '% · 暴伤 +' + f.critDmg + '%';
+    return '<div class="gf-array"><strong>备勤区 · 协同阵列</strong>　' + summary +
+      '<div class="gf-flex">' + formation.map(function (slot, i) {
+        function menu(key, label, values) {
+          return '<label>' + label + '<select onchange="EQ.chip(\'' + id + '\',' + i + ',\'' + key + '\',this.value)">' +
+            values.map(function (v) { return '<option value="' + v.id + '"' + (v.id === slot[key] ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join('') + '</select></label>';
+        }
+        return '<div class="gf-flex">' + menu('id', '赋能槽 ' + (i+1), [{id:0,name:'未装备'}].concat(GFFormation.chips)) +
+          menu('level', '强化', [0,1,2,3,4,5].map(function (v) { return {id:v,name:'+'+v}; })) + '</div>';
+      }).join('') + '</div><small>全队共享 · 仅计赋能元件属性，同协议按互斥处理。' +
+      (f.raw301 ? '扩展属性 301 含义待核实，未计入。' : '') + esc(f.warnings.join('；')) + '</small></div>';
+  }
   function mimicryCore(d) { return MIMICRY.byDoll[d.id] || null; }
   function mimicryContrib(d) {
     var m = mimicryCore(d);
@@ -526,10 +543,10 @@
     var m = mimicryCore(d);
     if (!m) return '<span class="mim-none">无</span>';
     var mc = mimicryContrib(d);
-    return '<div class="mim-title-row"><span class="mim-lv">Lv.60</span><span class="mim-name">' + esc(m.name) + "</span></div>" +
+    return '<div class="mim-title-row"><label>核心等级 <input type="number" min="0" max="60" style="width:62px" value="' + getMimicryLevel(d) + '" onchange="EQ.core(\'' + d.id + '\',this.value)"></label><span class="mim-name">' + esc(m.name) + "</span></div>" +
       '<div class="mim-vals">攻击 ' + mc["攻击"] + " · 生命 " + mc["生命"] + " · 防御 " + mc["防御"] + "</div>" +
       '<div class="mim-slots"><span class="mim-label">生长数据槽位</span>' + mimicrySlots(m) + "</div>" +
-      mimicryFormsHtml(d);
+      GFGrowth.html(d.id, getMimicryLevel(d), function () { refreshDoll(d.id); }) + mimicryFormsHtml(d);
   }
   function mimicryFormsHtml(d) {
     var m = mimicryCore(d);
@@ -571,7 +588,8 @@
         '<div class="equip-group"><div class="equip-title">契合度（Lv9）</div>' + favorControl(d) + "</div>" +
         '<div class="equip-group"><div class="equip-title">徽记助益</div>' +
           '<label class="oath"><input type="checkbox"' + (getEmblem(d) ? " checked" : "") +
-            ' onchange="EQ.toggleEmblem(\'' + d.id + '\')" /><span>最终攻击 / 生命 / 防御 +1</span></label></div>' +
+            ' onchange="EQ.toggleEmblem(\'' + d.id + '\')" /><span>最终攻击 / 生命 / 防御 +1</span></label>' +
+          '<label class="oath"><input type="checkbox"' + (dispatchOff[d.id] ? '' : ' checked') + ' onchange="EQ.dispatch(\'' + d.id + '\')">调度室 · 职业满级加成</label></div>' +
       "</div>" +
       '<div class="equip-row config-row2">' +
         '<div class="equip-group weapon-group"><div class="equip-title">武器</div>' +
@@ -722,6 +740,10 @@
     var ac = attachContribs(d);
     var mc = mimicryContrib(d);
     var fc = favorContrib(d);
+    var array = GFFormation.calc(formation);
+    [["攻击",array.atkPct],["生命",array.hpPct],["防御",array.defPct],["暴击伤害",array.critDmg]].forEach(function (term) {
+      if (term[1]) kc[term[0]].push({v:fmtStat(term[1])+"%", src:"协同阵列"});
+    });
     if (getOathState(d)) {
       kc["攻击"].push({ v: "5%", src: "铭契" });
       kc["生命"].push({ v: "5%", src: "铭契" });
@@ -772,7 +794,9 @@
       "</div>" +
       '<div class="config-body"' + (getConfigOpen(d) ? "" : ' style="display:none"') + ">" +
         equipWidget(d) +
+        (dollRenderMode === 'damage' ? '' : formationHtml(d.id)) +
       "</div>" +
+      (Object.keys(d.attrGroups || {}).length < 4 ? '<div class="gf-warn">属性分组不完整，当前按已有数据计算，请对照游戏面板。</div>' : '') +
       '<div class="stat-grid">' + cells + "</div>" + equipPickerHtml(d) + keyPickerHtml(d) + attachPickerHtml(d) + "</div>";
   }
 
@@ -1087,27 +1111,8 @@
 
   /* ---------------- damage calculator: doll selection ---------------- */
   var DMG_MAX = 7;
-  var ENEMY_MAX = 1;
-  var damageState = { slots: [], enemies: [], expanded: {}, fields: {
-    turns: "1",
-    enemyDef: "500",
-    skillPct: "100",
-    dmgBonus: "0",
-    behitBonus: "0",
-    elemBonus: "0",
-    coverRed: "50",
-    stabRed: "0",
-    counter: "none",
-    critMode: "auto",
-    elementPool: "add",
-    scratch: "no",
-    cfgF5: "1.8",
-    cfgF6: "-0.36",
-    cfgF7: "-0.01"
-  }, picker: null,
+  var damageState = { slots: [], expanded: {}, picker: null,
     filters: { acquire: "all", rank: "all", role: "all", element: "all", ammo: "all" } };
-  var ENEMIES = [{ id: "dummy", name: "默认木桩" }];
-  function enemyName(id) { for (var i = 0; i < ENEMIES.length; i++) { if (ENEMIES[i].id === id) return ENEMIES[i].name; } return id; }
 
   // weapon(枪种) -> ammo-type(弹种) icon ; element(属性) -> element icon
   var AMMO_ICON = {
@@ -1149,19 +1154,20 @@
     damageState.slots.forEach(function (slot, i) {
       var d = DATA[slot.id] || {};
       var open = !!damageState.expanded[slot.id];
-      html += '<div class="dmg-tile has-doll' + (slot.locked ? " locked" : "") + (open ? " config-open" : "") + '">' +
+      html += '<div data-seat="'+i+'" class="dmg-tile has-doll' + (slot.locked ? " locked" : "") + (open ? " config-open" : "") + '">' +
         '<button class="tile-btn tile-lock" title="' + (slot.locked ? "已锁定，点击解锁" : "锁定") + '" onclick="event.stopPropagation();DMG.toggleLock(' + i + ')">' +
           (slot.locked ? LOCK_ICON : UNLOCK_ICON) + "</button>" +
         '<button class="tile-btn tile-del" title="移除" onclick="event.stopPropagation();DMG.remove(' + i + ')">✕</button>' +
-        '<button class="tile-btn tile-mag' + (open ? " on" : "") + '" title="配置" onclick="event.stopPropagation();DMG.toggleConfig(\'' + slot.id + '\')">' + MAG_ICON + "</button>" +
-        '<div class="tile-body" onclick="DMG.openPicker(\'doll\',\'replace\',' + i + ',this)">' +
-          '<img src="' + (d.thumbnail || "") + '" alt="" onerror="this.style.visibility=\'hidden\'" />' +
+        '<button class="tile-btn tile-mag' + (open ? " on" : "") + '" title="更换人形" aria-label="更换' + esc(d.name) + '" onclick="event.stopPropagation();DMG.openPicker(\'doll\',\'replace\',' + i + ',this)">⇄</button>' +
+        '<button class="tile-body" draggable="true" title="拖动换序，点击配置' + esc(d.name) + '" onclick="DMG.toggleConfig(\'' + slot.id + '\')">' +
+          '<img draggable="false" src="' + (d.thumbnail || "") + '" alt="" onerror="this.style.visibility=\'hidden\'" />' +
+          '<span class="gf-seat">'+(i+1)+'</span>'+
           '<div class="tile-name">' + esc(d.name || slot.id) + '</div>' +
-        "</div>" +
+        "</button>" +
       "</div>";
     });
     if (damageState.slots.length < DMG_MAX) {
-      html += '<button class="dmg-tile empty" onclick="DMG.openPicker(\'doll\',\'add\',null,this)"><span class="plus">+</span></button>';
+      html += '<button class="dmg-tile empty" onclick="DMG.openPicker(\'doll\',\'add\',null,this)"><span class="plus">+</span>加人形</button>';
     }
     return html;
   }
@@ -1183,37 +1189,11 @@
     return html;
   }
 
-  function dmgEnemySlotsHtml() {
-    var html = "";
-    damageState.enemies.forEach(function (slot, i) {
-      html += '<div class="dmg-tile has-enemy">' +
-        '<button class="tile-btn tile-del" title="移除" onclick="event.stopPropagation();DMG.removeEnemy(' + i + ')">✕</button>' +
-        '<div class="tile-body" onclick="DMG.openPicker(\'enemy\',\'replace\',' + i + ',this)">' +
-          '<div class="tile-text">' + esc(enemyName(slot.id)) + '</div>' +
-        "</div>" +
-      "</div>";
-    });
-    if (damageState.enemies.length < ENEMY_MAX) {
-      html += '<button class="dmg-tile empty" onclick="DMG.openPicker(\'enemy\',\'add\',null,this)"><span class="plus">+</span></button>';
-    }
-    return html;
-  }
-
   function dmgPickerHtml() {
     var p = damageState.picker;
     if (!p) return "";
-    var isEnemy = p.kind === "enemy";
     var body;
-
-    if (isEnemy) {
-      var have = {};
-      damageState.enemies.forEach(function (s) { have[s.id] = true; });
-      body = '<div class="enemy-list">' + ENEMIES.map(function (e) {
-        var dis = have[e.id];
-        return '<button class="enemy-opt' + (dis ? " disabled" : "") + '"' + (dis ? " disabled" : "") +
-          ' onclick="DMG.pick(\'' + e.id + '\')">' + esc(e.name) + "</button>";
-      }).join("") + "</div>";
-    } else {
+    {
       var list = allDolls.filter(function (d) { return matchFilters(d, damageState.filters); });
       var inRoster = {};
       damageState.slots.forEach(function (s) { inRoster[s.id] = true; });
@@ -1240,103 +1220,70 @@
     }
 
     return '<div class="picker-float">' +
-      '<div class="picker-head"><div class="picker-title">' + (isEnemy ? "选择敌人" : "选择人形") + "</div>" +
+      '<div class="picker-head"><div class="picker-title">选择人形</div>' +
         '<button class="picker-close" onclick="DMG.closePicker()">✕</button></div>' +
       body +
     "</div>";
   }
 
-  function field(label, key) {
-    return '<label class="field"><span class="field-label">' + esc(label) + "</span>" +
-      '<input class="field-input" type="number" min="1" value="' + esc(damageState.fields[key] || "") +
-      '" oninput="DMG.setField(\'' + key + '\', this.value)" /></label>';
+  function mountBattle() {
+    var host = document.getElementById('gf-battle');
+    if (!host) return;
+    GFBattleView.mount(host, damageState.slots.map(function (slot) {
+      var d = DATA[slot.id];
+      return {id:d.id, stats:dollFinalStats(d), vert:getVertebra(d), coreLevel:getMimicryLevel(d), gun:equippedWeapon(d),
+        shared:getKeyState(d).shared.filter(function (ref) { return ref && ref !== 'generic_crit'; })};
+    }));
   }
 
-  function fieldNum(label, key, step) {
-    return '<label class="field"><span class="field-label">' + esc(label) + "</span>" +
-      '<input class="field-input" type="number"' + (step ? ' step="' + step + '"' : "") +
-      ' value="' + esc(damageState.fields[key] == null ? "" : damageState.fields[key]) +
-      '" oninput="DMG.setField(\'' + key + '\', this.value)" /></label>';
+  function bindSeatOrder(){
+    const row=document.querySelector('#gf-roster .slot-row');if(!row)return;
+    let from=-1,to=-1,touch=null,moved=false;
+    const seat=el=>el?.closest?.('[data-seat]');
+    function mark(el){
+      row.querySelectorAll('.gf-drop').forEach(c=>c.classList.remove('gf-drop'));
+      const dest=seat(el);to=dest?Number(dest.dataset.seat):-1;
+      if(to>=0&&to!==from)dest.classList.add('gf-drop');
+    }
+    function clear(){row.querySelectorAll('.gf-drop,.gf-drag').forEach(el=>el.classList.remove('gf-drop','gf-drag'));from=to=-1;touch=null;}
+    function finish(){const a=from,b=to;clear();if(a!==b&&a>=0&&b>=0)DMG.move(a,b);}
+    row.ondragstart=e=>{const item=seat(e.target);if(!item)return;from=+item.dataset.seat;item.classList.add('gf-drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(from));};
+    row.ondragover=e=>{if(from<0)return;e.preventDefault();e.dataTransfer.dropEffect='move';mark(e.target);};
+    row.ondrop=e=>{if(from<0)return;e.preventDefault();mark(e.target);finish();};
+    row.ondragend=clear;
+    row.onpointerdown=e=>{
+      moved=false;if(e.pointerType==='mouse'||!e.target.closest('.tile-body')||!seat(e.target))return;
+      touch={x:e.clientX,y:e.clientY,id:e.pointerId};from=+seat(e.target).dataset.seat;
+    };
+    row.onpointermove=e=>{
+      if(!touch||touch.id!==e.pointerId)return;
+      if(!moved&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)<9)return;
+      moved=true;if(e.isTrusted&&!row.hasPointerCapture(e.pointerId))row.setPointerCapture(e.pointerId);row.querySelector(`[data-seat="${from}"]`).classList.add('gf-drag');mark(document.elementFromPoint(e.clientX,e.clientY));
+    };
+    row.onpointerup=e=>{if(touch?.id===e.pointerId)finish();};row.onpointercancel=clear;
+    row.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    row.onkeydown=e=>{if(!e.altKey||!seat(e.target)||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const a=+seat(e.target).dataset.seat,b=a+(e.key==='ArrowLeft'?-1:1);DMG.move(a,b);document.querySelector(`[data-seat="${b}"] .tile-body`)?.focus();};
   }
-
-  function fieldSelect(label, key, options) {
-    var cur = damageState.fields[key];
-    return '<label class="field"><span class="field-label">' + esc(label) + "</span>" +
-      '<select class="field-input field-select" onchange="DMG.setField(\'' + key + '\', this.value)">' +
-      options.map(function (o) {
-        return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + esc(o[1]) + "</option>";
-      }).join("") + "</select></label>";
-  }
-
-  function toNum(v, fallback) {
-    var n = parseFloat(String(v == null ? "" : v).replace("%", ""));
-    return isNaN(n) ? (fallback == null ? 0 : fallback) : n;
-  }
-
-  function fmtMul(x) {
-    return String(Math.round(x * 1000) / 1000);
-  }
-
   function viewDamage() {
     dollRenderMode = "damage";
     var p = damageState.picker;
+    var keepArray = document.getElementById('gf-formation')?.open;
+    var bonus = GFFormation.calc(formation);
+    var count = damageState.slots.length;
     view.innerHTML =
-      '<h1 class="page-title">伤害计算</h1>' +
-      '<p class="page-desc">美式战棋回合制战斗的数值向伤害计算器。</p>' +
-
-      '<div class="panel">' +
-        '<div class="panel-head"><h3>人形选择</h3><span class="panel-sub">最多 ' + DMG_MAX + ' 名 · 点击磁贴选择 / 更换，右上角 ✕ 移除，左上角锁定</span></div>' +
+      '<header class="gf-top"><h1>伤害计算</h1><span>单目标模拟</span><small>配置调整后自动重算</small></header>' +
+      '<div id="gf-battle"><div class="gf-left"><section id="gf-roster" class="panel">' +
+        '<div class="panel-head"><h3>出战人形 <small>'+count+' / '+DMG_MAX+'</small></h3>' +
+        '<button class="btn-primary gf-fire-btn" onclick="DMG.fireTeam()">五人火队</button>'+
+        (!count ? '<button class="btn-primary" onclick="DMG.example()">三人示例</button>' : '') + '</div>' +
+        '<small>按添加顺序出手 · 拖动头像调整全队顺序 · 点击配装</small>'+
         '<div class="slot-row">' + dmgSlotsHtml() + "</div>" +
         dmgConfigHtml() +
-        (p && p.kind !== "enemy" ? dmgPickerHtml() : "") +
-      "</div>" +
+        '<details id="gf-formation"'+(keepArray?' open':'')+'><summary>协同阵列　'+(bonus.details.length?'攻生防 +'+bonus.atkPct+'% · 暴伤 +'+bonus.critDmg+'%':'未装备')+'</summary>'+formationHtml('')+'</details>'+(p ? dmgPickerHtml() : '') +
+      '</section><div id="gf-settings"></div></div><aside id="gf-output"></aside></div>';
 
-      '<div class="panel">' +
-        '<div class="panel-head"><h3>敌人设置</h3><span class="panel-sub">最多 ' + ENEMY_MAX + ' 个 · 点击磁贴选择 / 更换，右上角 ✕ 移除</span></div>' +
-        '<div class="slot-row">' + dmgEnemySlotsHtml() + "</div>" +
-        (p && p.kind === "enemy" ? dmgPickerHtml() : "") +
-      "</div>" +
-
-      '<div class="panel">' +
-        '<div class="panel-head"><h3>战斗环境</h3><span class="panel-sub">基础伤害 = ceil(攻击² / (攻击 + 防御))；未确认项均可调</span></div>' +
-        '<div class="field-grid">' +
-          field("回合数", "turns") +
-          fieldNum("敌方防御", "enemyDef", "1") +
-          fieldNum("技能倍率 %", "skillPct", "1") +
-          fieldNum("增伤 Σ %", "dmgBonus", "1") +
-          fieldNum("易伤 Σ %", "behitBonus", "1") +
-        "</div>" +
-        '<div class="field-grid" style="margin-top:12px">' +
-          fieldSelect("属性关系", "counter", [["none", "无"], ["up", "克制 +20%"], ["down", "逆克制 -20%"]]) +
-          fieldSelect("暴击", "critMode", [["auto", "按面板暴击率（期望）"], ["yes", "必定暴击"], ["no", "不暴击"]]) +
-          fieldNum("掩体减伤 %", "coverRed", "1") +
-          fieldNum("稳态减伤 %", "stabRed", "1") +
-        "</div>" +
-        '<div class="field-grid" style="margin-top:12px">' +
-          fieldSelect("异位增伤池", "elementPool", [["add", "与通用增伤加算"], ["mul", "独立乘区"]]) +
-          fieldNum("异位增伤 %", "elemBonus", "1") +
-          fieldSelect("擦伤", "scratch", [["no", "正常伤害"], ["yes", "擦伤（×0.1）"]]) +
-        "</div>" +
-        '<details class="dmg-adv">' +
-          "<summary>未确认系数 / 公式说明</summary>" +
-          '<div class="field-grid">' +
-            fieldNum("f5", "cfgF5", "0.01") +
-            fieldNum("f6", "cfgF6", "0.01") +
-            fieldNum("f7", "cfgF7", "0.01") +
-          "</div>" +
-          '<p class="mim-note">BattleConfigData：f5=1.8、f6=-0.36、f7=-0.01，含义未确认，默认不参与计算。' +
-          "暴击区已按官方文案确认：暴击伤害 120% = 触发暴击时的伤害倍率 ×1.2。" +
-          "掩体减伤配置值 0.5/0.6/0.75、稳态减伤默认值均未确认，请按实测调整。" +
-          "异位增伤与通用增伤是否同池未确认，可切换“加算 / 独立乘区”。</p>" +
-        "</details>" +
-      "</div>" +
-
-      '<div class="panel">' +
-        '<div class="panel-head"><h3>结果</h3><span class="panel-sub">按首位人形当前面板 + 上方环境参数计算</span></div>' +
-        '<button class="btn-primary" onclick="DMG.simulate()">开始模拟</button>' +
-        '<div id="simOut" class="sim-out"></div>' +
-      "</div>";
-
+    mountBattle();
+    bindSeatOrder();
     positionPicker();
 
     if (p && p.kind !== "enemy") {
@@ -1347,6 +1294,24 @@
   }
 
   window.DMG = {
+    move:function(from,to){
+      const slots=damageState.slots;
+      if(!Number.isInteger(from)||!Number.isInteger(to)||!slots[from]||!slots[to]||from===to)return;
+      slots.splice(to,0,slots.splice(from,1)[0]);
+      damageState.picker=null;viewDamage();
+    },
+    fireTeam:function(){
+      if(damageState.slots.length&&!window.confirm('载入五人火队，重置当前队伍、排轴和这五人的战斗修正、固跃键。保留椎体、面板装备、阵列和目标。继续？'))return;
+      damageState.slots=GFFireTeam.ids.map(id=>({id,locked:false}));
+      damageState.expanded={};damageState.picker=null;equipPicker=keyPicker=attachPicker=null;
+      GFBattleView.fireTeam();viewDamage();
+    },
+    example: function (fire) {
+      if (damageState.slots.length) return;
+      var ids = fire ? ['VectorSSR','SharkrySR','QiongjiuSSR','KseniaSR'] : ['QiongjiuSSR','GrozaSR','SuomiSSR'];
+      damageState.slots = ids.map(function(id){return {id:id,locked:false};});
+      GFBattleView.example(fire); viewDamage();
+    },
     openPicker: function (kind, mode, index, anchorEl) {
       if (kind !== "enemy" && mode === "replace" && damageState.slots[index] && damageState.slots[index].locked) return;
       damageState.picker = { kind: kind, mode: mode, index: index };
@@ -1357,13 +1322,6 @@
     pick: function (id) {
       var p = damageState.picker;
       if (!p) return;
-      if (p.kind === "enemy") {
-        var has = false;
-        damageState.enemies.forEach(function (s) { if (s.id === id) has = true; });
-        if (p.mode === "replace") { damageState.enemies[p.index] = { id: id }; }
-        else if (!has && damageState.enemies.length < ENEMY_MAX) { damageState.enemies.push({ id: id }); }
-        damageState.picker = null; viewDamage(); return;
-      }
       var existing = -1;
       damageState.slots.forEach(function (s, i) { if (s.id === id) existing = i; });
       if (p.mode === "replace") {
@@ -1384,78 +1342,21 @@
       damageState.slots.splice(i, 1);
       viewDamage();
     },
-    removeEnemy: function (i) { damageState.enemies.splice(i, 1); viewDamage(); },
     toggleLock: function (i) {
       if (damageState.slots[i]) damageState.slots[i].locked = !damageState.slots[i].locked;
       viewDamage();
     },
     toggleConfig: function (id) {
-      if (damageState.expanded[id]) delete damageState.expanded[id];
-      else damageState.expanded[id] = true;
+      var open = !damageState.expanded[id];
+      damageState.expanded = {};
+      if (open) {damageState.expanded[id] = true;configOpenState[id]=true;}
       damageState.picker = null;
       equipPicker = null;
       keyPicker = null;
       attachPicker = null;
       viewDamage();
     },
-    setField: function (key, v) { damageState.fields[key] = v; },
-    simulate: function () {
-      var out = document.getElementById("simOut");
-      if (!out) return;
-      var slot = damageState.slots[0];
-      var d = slot && DATA[slot.id];
-      if (!d) { out.innerHTML = '<div class="empty">请先选择 1 名人形</div>'; return; }
-
-      var f = damageState.fields;
-      var st = dollFinalStats(d);
-      var atk = Math.max(0, st.atk);
-      var def = Math.max(0, toNum(f.enemyDef, 500));
-      var skill = Math.max(0, toNum(f.skillPct, 100)) / 100;
-      var hit = toNum(f.dmgBonus, 0) / 100;
-      var behit = toNum(f.behitBonus, 0) / 100;
-      var elem = toNum(f.elemBonus, 0) / 100;
-      var elemMul = f.elementPool === "mul" ? (1 + elem) : 1;
-      var addPool = f.elementPool === "mul" ? hit : (hit + elem);
-      var dmgMul = Math.max(0, 1 + addPool) * Math.max(0, 1 + behit) * Math.max(0, elemMul);
-
-      var counter = f.counter === "up" ? 0.2 : (f.counter === "down" ? -0.2 : 0);
-      var counterMul = 1 + counter;
-
-      var coverRed = Math.max(0, Math.min(100, toNum(f.coverRed, 0))) / 100;
-      var stabRed = Math.max(0, Math.min(100, toNum(f.stabRed, 0))) / 100;
-      var coverMul = 1 - coverRed;
-      var stabMul = 1 - stabRed;
-
-      var critRate = Math.max(0, Math.min(100, st.crit)) / 100;
-      var critMult = Math.max(0.01, st.critDmg / 100);
-      var critMul;
-      var critLabel;
-      if (f.critMode === "yes") { critMul = critMult; critLabel = "必定暴击 ×" + fmtMul(critMult); }
-      else if (f.critMode === "no") { critMul = 1; critLabel = "不暴击 ×1"; }
-      else { critMul = 1 + critRate * (critMult - 1); critLabel = "期望 ×" + fmtMul(critMul); }
-
-      var base = Math.ceil(atk * atk / Math.max(1, atk + def));
-      var mult = skill * dmgMul * counterMul * coverMul * stabMul * critMul;
-      var final = Math.ceil(base * mult);
-      var scratch = f.scratch === "yes";
-      if (scratch) final = Math.ceil(base * 0.1);
-
-      out.innerHTML =
-        '<div class="sim-line">攻击 <b>' + fmtStat(atk) + '</b> · 敌方防御 <b>' + fmtStat(def) + '</b>' +
-          ' · 暴击率 <b>' + fmtStat(st.crit) + '%</b> · 暴击伤害 <b>' + fmtStat(st.critDmg) + '%</b></div>' +
-        '<div class="sim-line">基础伤害 = ceil(' + fmtStat(atk) + '² / (' + fmtStat(atk) + ' + ' + fmtStat(def) + ')) = <b>' + base + '</b></div>' +
-        '<div class="sim-line">技能倍率 ×' + fmtMul(skill) +
-          ' · 增伤区 ×' + fmtMul(Math.max(0, 1 + addPool)) +
-          ' · 易伤区 ×' + fmtMul(Math.max(0, 1 + behit)) +
-          (f.elementPool === "mul" ? ' · 异位独立 ×' + fmtMul(Math.max(0, elemMul)) : '') +
-          ' · 克制区 ×' + fmtMul(counterMul) +
-          ' · 掩体区 ×' + fmtMul(coverMul) +
-          ' · 稳态区 ×' + fmtMul(stabMul) +
-          ' · 暴击区 ' + critLabel + '</div>' +
-        '<div class="sim-total">' + (scratch ? "擦伤伤害 ≈ " : "单次伤害 ≈ ") + '<b>' + final + '</b></div>' +
-        (scratch ? '<div class="mim-note">擦伤按“基础伤害 ×0.1”处理，忽略其他乘区（待确认）。</div>' : "") +
-        '<div class="mim-note">f5/f6/f7 未参与计算；掩体/稳态减伤按输入值直接相乘；回合数暂未参与单次伤害。</div>';
-    }
+    simulate: mountBattle
   };
 
   window.STAT = {
@@ -1468,6 +1369,9 @@
   }
 
   window.EQ = {
+    chip: function (id, i, key, v) { formation[i][key] = Number(v); refreshDoll(id); },
+    core: function (id, v) { coreLevels[id] = Math.max(0, Math.min(60, Math.trunc(Number(v) || 0))); refreshDoll(id); },
+    dispatch: function (id) { dispatchOff[id] = !dispatchOff[id]; refreshDoll(id); },
     toggleConfigOpen: function (dollId) {
       configOpenState[dollId] = !getConfigOpen(DATA[dollId]);
       equipPicker = null;
@@ -1486,6 +1390,7 @@
         });
       }
       if (window.SKILL) window.SKILL.applyVertebra(dollId, vertebraState[dollId]);
+      if (dollRenderMode === 'damage') mountBattle();
     },
     open: function (dollId, mode, anchorEl) {
       var st = getEquipState(DATA[dollId]);

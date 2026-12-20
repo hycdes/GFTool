@@ -1,0 +1,114 @@
+#gf-battle .gfc-chart {
+  --gfc-ink: #142f53;
+  --gfc-blue: #1262bd;
+  --gfc-muted: #566d86;
+  margin: 18px 0 22px;
+  background: #fff;
+  color: var(--gfc-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  min-width: 0;
+  container-type: inline-size;
+}
+#gf-battle .gfc-chart button.gfc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 9px;
+  min-height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--gfc-blue);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background .14s, color .14s, border-color .14s;
+}
+#gf-battle .gfc-chart button.gfc-btn:enabled:hover { background: #edf5ff; border-color: #d0e4fd; }
+#gf-battle .gfc-head, #gf-battle .gfc-tools, #gf-battle .gfc-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px;
+}
+#gf-battle .gfc-head strong { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+#gf-battle .gfc-head strong svg { color: var(--gfc-blue); width: 18px; height: 18px; }
+#gf-battle .gfc-mode, #gf-battle .gfc-nav, #gf-battle .gfc-filter { display: inline-flex; align-items: center; }
+#gf-battle .gfc-mode { background: #edf2f8; padding: 3px; border-radius: 10px; gap: 2px; }
+#gf-battle .gfc-mode button.gfc-btn { min-width: 58px; color: var(--gfc-muted); min-height: 30px; padding: 4px 12px; }
+#gf-battle .gfc-mode button.gfc-btn[aria-pressed=true],
+#gf-battle .gfc-mode button.gfc-btn[aria-pressed=true]:enabled:hover {
+  color: var(--gfc-blue); background: white; border-color: transparent; font-weight: 700;
+  box-shadow: 0 1px 4px #224b7930;
+}
+#gf-battle .gfc-tools { margin: 12px 0 6px; align-items: flex-start; }
+#gf-battle .gfc-legend { display: flex; flex: 1 1 330px; flex-wrap: wrap; gap: 6px; }
+#gf-battle .gfc-legend button.gfc-btn { color: #2b435e; background: #fff; border-color: #dee6ef; }
+#gf-battle .gfc-legend button.gfc-btn:first-child { font-weight: 700; color: var(--gfc-ink); background: #f2f6fc; }
+#gf-battle .gfc-legend i { display: flex; align-items: center; justify-content: center; height: 2px; width: 18px; background: var(--gfc-color); }
+#gf-battle .gfc-legend i::before {
+  content: ''; border-radius: 50%; width: 7px; height: 7px; background: var(--gfc-color);
+}
+#gf-battle .gfc-legend button.gfc-btn[aria-pressed=false] {
+  color: #748498; background: #fafbfd; border-style: dashed; text-decoration: line-through;
+}
+#gf-battle .gfc-legend button[aria-pressed=false] i { --gfc-color: #aab8c8; }
+#gf-battle .gfc-filter { margin-left: auto; }
+#gf-battle .gfc-filter::before { content: ''; order: 1; height: 12px; border-left: 1px solid #dce4ef; }
+#gf-battle .gfc-filter button:last-child { order: 2; }
+#gf-battle .gfc-stage { position: relative; }
+#gf-battle .gfc-plot {
+  position:relative; cursor: crosshair; touch-action: pan-y pinch-zoom; user-select: none; border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+#gf-battle .gfc-zone{position:absolute;top:0;bottom:0;display:block;background:transparent}
+#gf-battle .gfc-plot svg { display: block; pointer-events: none; font-size: 12px; fill: var(--gfc-muted); }
+#gf-battle .gfc-plot .gfc-focus { font-weight: 700; }
+#gf-battle .gfc-foot { padding: 8px 0; border-block: 1px solid #e8eef5; color: var(--gfc-muted); font-size: 12px; }
+#gf-battle .gfc-nav { gap: 3px; margin-left: auto; }
+#gf-battle .gfc-nav button.gfc-btn { min-width: 32px; padding: 4px 6px; border-color: #dae5f1; }
+#gf-battle .gfc-nav button.gfc-btn[data-gfc=open] { min-width: 80px; background: #eff6ff; font-weight: 600; }
+
+/* Outside the SVG: stays in the host's coordinate space and scrolls away with it. */
+#gf-battle .gfc-card {
+  position: absolute; z-index: 40; pointer-events: none; width: min(354px, 100vw - 24px);
+  background: white; border: 1px solid #d6e3f1; border-radius: 13px; padding: 0 12px;
+  box-shadow: 0 12px 36px #112f5726, 0 2px 6px #112f570d;
+  font-size: 12px; line-height: 1.4;
+}
+#gf-battle .gfc-card[hidden] { display: none; }
+#gf-battle .gfc-card.gfc-docked {
+  position: static; width: 100%; margin: 8px 0; box-shadow: none; pointer-events: auto;
+}
+#gf-battle .gfc-total { display: flex; align-items: center; gap: 8px; padding: 10px 0; color: var(--gfc-muted); }
+#gf-battle .gfc-total b { border-radius: 6px; padding: 3px 7px; color: #fff; background: var(--gfc-blue); }
+#gf-battle .gfc-total strong { margin-left: auto; font-size: 17px; line-height: 1.2; color: var(--gfc-ink); }
+#gf-battle .gfc-row { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid #e9eef5; }
+#gf-battle .gfc-row > b { margin-left: auto; font-size: 14px; color: var(--gfc-color); text-align: right; }
+#gf-battle .gfc-face { flex: none; width: 34px; height: 34px; object-fit: cover; background: #eff4fa; border-radius: 10px; box-shadow: 0 0 0 1.5px var(--gfc-color); }
+#gf-battle .gfc-person { min-width: 0; }
+#gf-battle .gfc-name, #gf-battle .gfc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 5px; }
+#gf-battle .gfc-name b { font-size: 13px; }
+#gf-battle .gfc-name span, #gf-battle .gfc-skill em {
+  border-radius: 4px; font-size: 11px; font-style: normal; padding: 1px 4px; color: #155ca4; background: #eaf4ff;
+}
+#gf-battle .gfc-name .gfc-break { background: #ddf6ee; color: #08725c; }
+#gf-battle .gfc-name .gfc-kill { background: #ffe7ee; color: #ad2352; }
+#gf-battle .gfc-actions { margin-top: 3px; color: var(--gfc-muted); }
+#gf-battle .gfc-skill { display: inline-flex; align-items: center; gap: 4px; }
+#gf-battle .gfc-skill img { background: #28384a; width: 18px; height: 18px; border-radius: 5px; object-fit: cover; }
+#gf-battle .gfc-skill em { background: #fff0d9; color: #925306; }
+@container (max-width: 490px) {
+  #gf-battle .gfc-tools { gap: 5px; }
+  #gf-battle .gfc-legend { flex-basis: 100%; gap: 5px; }
+  #gf-battle .gfc-legend button.gfc-btn { padding-inline: 7px; font-size: 12px; }
+  #gf-battle .gfc-legend i { width: 14px; }
+  #gf-battle .gfc-foot { gap: 5px; }
+}
+@media (hover: none) {
+  #gf-battle .gfc-foot > span { font-size: 0; }
+  #gf-battle .gfc-foot > span::before { content: '横滑看明细 · 点按看记录'; font-size: 12px; }
+  #gf-battle .gfc-chart button.gfc-btn { min-height: 36px; }
+}

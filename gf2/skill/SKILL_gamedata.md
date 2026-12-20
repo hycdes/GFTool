@@ -162,6 +162,7 @@ py -3 scripts/pbtable_decode.py "<某个.bytes>" <递归深度> 4
 - `TermStore.collect` 需要兼容 `collect_key_refs()` 传入的**未解析** refs（第二项是候选 id 列表而不是单个 id），否则新角色带位键时会 `%d format` 报错。
 - 词条 ref `0:-1,X,1` 的尾 `1` 是参数不是 id；旧解析把它当 id 会落到 `BuffClassData` 组 1（火热攻势I）。已按 §9.4 修复，更新角色后务必检查 `heuristic term refs` 日志，防止再次串词条。
 - `CoreData` 里核心名含两个 `·`（如「支援核心·寇尔芙·镜刻」），取人形名要 `split("·",1)[1]`。
+- `GunData` 可能提前出现未实装占位人形（如 2026-12-15 的 `JiangXiaoaiSSR` 江小爱）：没有自己的技能表（`GunData.f18` 普攻 id 在 `BattleSkillData` / `BattleSkillDisplayData` 中不存在，`GunGradeData` 还引用着他人的技能 id），且无属性/位键/拟态/专武。`scrape_local.py` 会跳过这类行，避免把占位技能写进站点；等正式实装、技能表补齐后会自然恢复收录。
 
 ---
 

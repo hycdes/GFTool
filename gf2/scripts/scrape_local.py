@@ -304,6 +304,8 @@ def extract_textures(bundle_dir, index, wanted, out_dir, size=None, name_fn=None
 # ---------------------------------------------------------------------------
 def build_dolls(t, old_attr):
     guns = t.rows('GunData')
+    known_skills = {r.get(1) for r in t.rows('BattleSkillData') if isinstance(r.get(1), int)}
+    known_skills |= {r.get(1) for r in t.rows('BattleSkillDisplayData') if isinstance(r.get(1), int)}
     chars = {}
     for r in t.rows('GunCharacterData'):
         sid = t.text(r.get(4))
@@ -336,6 +338,8 @@ def build_dolls(t, old_attr):
             continue
         gid = g.get(1)
         if not isinstance(gid, int):
+            continue
+        if g.get(18) not in known_skills:
             continue
         role = duty.get(g.get(13), '')
         wt = weapon_type.get(g.get(23), '')

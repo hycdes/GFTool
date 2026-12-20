@@ -1,6 +1,63 @@
 ﻿// GF2 Tools weapon data
 // Fields: id, name, rank (5/4/3), tags, intro, image, thumbnail, stats, bond{id,name,text}, trait{label,text}, effects[], pools[]
 window.WEAPON_STAT = {
+    "Weapon_Lisbeth_5":  {
+                             "id":  "Weapon_Lisbeth_5",
+                             "name":  "告死鸟",
+                             "rank":  5,
+                             "tags":  [
+                                          "狙击枪",
+                                          "重型弹"
+                                      ],
+                             "intro":  "莉丝贝特被配给的高性能步枪，每一颗子弹都会射在预期的位置，每一次装填都是在颂唱敌人的悼词。",
+                             "image":  "img/weapon/Weapon_Lisbeth_5_1024.png",
+                             "thumbnail":  "img/weapon/thumb/Weapon_Lisbeth_5_1024.png",
+                             "stats":  {
+                                           "攻击":  "390",
+                                           "攻击加成":  "15%"
+                                       },
+                             "bond":  {
+                                          "id":  "LisbethSSR",
+                                          "name":  "莉丝贝特",
+                                          "text":  "对持有防御类减益的目标造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e2.5%\u003c/span\u003e，对P.M.C.造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e2.5%\u003c/span\u003e。"
+                                      },
+                             "trait":  {
+                                           "label":  "特质",
+                                           "text":  "造成伤害时若持有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，暴击伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                       },
+                             "effects":  [
+                                             {
+                                                 "name":  "垂眸的死神 Lv.1",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e20%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             },
+                                             {
+                                                 "name":  "垂眸的死神 Lv.2",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e25%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             },
+                                             {
+                                                 "name":  "垂眸的死神 Lv.3",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             },
+                                             {
+                                                 "name":  "垂眸的死神 Lv.4",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e35%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             },
+                                             {
+                                                 "name":  "垂眸的死神 Lv.5",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e40%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             },
+                                             {
+                                                 "name":  "垂眸的死神 Lv.6",
+                                                 "text":  "主动攻击前，对所有使用狙击枪的友方人形施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。造成的物理伤害提高\u003cspan style=\"color:#f26c1c\"\u003e45%\u003c/span\u003e。本回合使用制胜技能造成精准物理伤害后，释放普攻时，制胜技能的冷却时间减少\u003cspan style=\"color:#f26c1c\"\u003e1回合\u003c/span\u003e，每回合至多触发\u003cspan style=\"color:#f26c1c\"\u003e1次\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                             }
+                                         ],
+                             "pools":  [
+                                           {
+                                               "name":  "军备提升",
+                                               "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                           }
+                                       ]
+                         },
     "Weapon_Kuro_5":  {
                           "id":  "Weapon_Kuro_5",
                           "name":  "阈限风暴",
@@ -169,6 +226,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-10-13 09:00:00 ~ 2026-11-03 08:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -917,6 +978,10 @@ window.WEAPON_STAT = {
                                            {
                                                "name":  "军备提升",
                                                "time":  "2026-09-22 09:00:00 ~ 2026-10-13 08:59:59"
+                                           },
+                                           {
+                                               "name":  "自选采购·军备",
+                                               "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                            }
                                        ]
                          },
@@ -986,6 +1051,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-09-01 08:00:00 ~ 2026-09-22 08:59:59"
+                                        },
+                                        {
+                                            "name":  "自选采购·军备",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                         }
                                     ]
                       },
@@ -1047,6 +1116,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-02-24 08:00:00 ~ 2026-03-17 05:59:59"
+                                        },
+                                        {
+                                            "name":  "自选采购·军备",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                         }
                                     ]
                       },
@@ -1081,7 +1154,7 @@ window.WEAPON_STAT = {
                                            },
                                            {
                                                "name":  "月火遗诗 Lv.2",
-                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e25%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。"
+                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e25%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。"
                                            },
                                            {
                                                "name":  "月火遗诗 Lv.3",
@@ -1089,11 +1162,11 @@ window.WEAPON_STAT = {
                                            },
                                            {
                                                "name":  "月火遗诗 Lv.4",
-                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e35%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。"
+                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e35%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。"
                                            },
                                            {
                                                "name":  "月火遗诗 Lv.5",
-                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e40%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。"
+                                               "text":  "全体友方单位造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。若自身拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e余烬\u003c/span\u003e\u003c/span\u003e或\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e炽火余烬\u003c/span\u003e\u003c/span\u003e，则造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e40%\u003c/span\u003e。\n友方单位获得燃烧类增益效果时，获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e攻击提升II\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e攻击提升II:\u003c/span\u003e 攻击力提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e。增益效果。\n\u003cspan style=\"color:#3487e0\"\u003e余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。\n\u003cspan style=\"color:#3487e0\"\u003e炽火余烬:\u003c/span\u003e 造成的燃烧伤害提高\u003cspan style=\"color:#f26c1c\"\u003e30%\u003c/span\u003e，造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e，受到的伤害降低\u003cspan style=\"color:#f26c1c\"\u003e15%\u003c/span\u003e；暴击伤害永久提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。燃烧类增益不可驱散。"
                                            },
                                            {
                                                "name":  "月火遗诗 Lv.6",
@@ -1112,6 +1185,10 @@ window.WEAPON_STAT = {
                                          {
                                              "name":  "自选采购·军备",
                                              "time":  "2026-06-30 06:00:00 ~ 2026-08-11 07:59:59"
+                                         },
+                                         {
+                                             "name":  "自选采购·军备",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                          }
                                      ]
                        },
@@ -1453,6 +1530,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "自选采购·军备",
                                             "time":  "2026-06-30 06:00:00 ~ 2026-08-11 07:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -1518,6 +1599,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-04-28 08:00:00 ~ 2026-05-19 07:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -1879,6 +1964,10 @@ window.WEAPON_STAT = {
                                          {
                                              "name":  "重逢采购·军备",
                                              "time":  "2026-09-22 09:00:00 ~ 2026-11-03 08:59:59"
+                                         },
+                                         {
+                                             "name":  "自选采购·军备",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                          }
                                      ]
                        },
@@ -1913,7 +2002,7 @@ window.WEAPON_STAT = {
                                            },
                                            {
                                                "name":  "美德礼赞 Lv.2",
-                                               "text":  "行动结束时，给自身和自身的\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e实体召唤物\u003c/span\u003e\u003c/span\u003e施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e浸润I\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n制胜技能造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e20%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e浸润I:\u003c/span\u003e 造成\u003cspan style=\"color:#2caadb\"\u003e浊刻伤害\u003c/span\u003e提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。浊刻类增益。\n\u003cspan style=\"color:#3487e0\"\u003e实体召唤物:\u003c/span\u003e 在战斗中占用地格、拥有属性且可被选中的召唤物。"
+                                               "text":  "行动结束时，给自身和自身的\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e实体召唤物\u003c/span\u003e\u003c/span\u003e施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e浸润I\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n制胜技能造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e20%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e实体召唤物:\u003c/span\u003e 在战斗中占用地格、拥有属性且可被选中的召唤物。\n\u003cspan style=\"color:#3487e0\"\u003e浸润I:\u003c/span\u003e 造成\u003cspan style=\"color:#2caadb\"\u003e浊刻伤害\u003c/span\u003e提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。浊刻类增益。"
                                            },
                                            {
                                                "name":  "美德礼赞 Lv.3",
@@ -1925,7 +2014,7 @@ window.WEAPON_STAT = {
                                            },
                                            {
                                                "name":  "美德礼赞 Lv.5",
-                                               "text":  "行动结束时，给自身和自身的\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e实体召唤物\u003c/span\u003e\u003c/span\u003e施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e浸润I\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n制胜技能造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e35%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e浸润I:\u003c/span\u003e 造成\u003cspan style=\"color:#2caadb\"\u003e浊刻伤害\u003c/span\u003e提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。浊刻类增益。\n\u003cspan style=\"color:#3487e0\"\u003e实体召唤物:\u003c/span\u003e 在战斗中占用地格、拥有属性且可被选中的召唤物。"
+                                               "text":  "行动结束时，给自身和自身的\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e实体召唤物\u003c/span\u003e\u003c/span\u003e施加\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e浸润I\u003c/span\u003e\u003c/span\u003e，持续\u003cspan style=\"color:#f26c1c\"\u003e2回合\u003c/span\u003e。\n制胜技能造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e35%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e实体召唤物:\u003c/span\u003e 在战斗中占用地格、拥有属性且可被选中的召唤物。\n\u003cspan style=\"color:#3487e0\"\u003e浸润I:\u003c/span\u003e 造成\u003cspan style=\"color:#2caadb\"\u003e浊刻伤害\u003c/span\u003e提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。浊刻类增益。"
                                            },
                                            {
                                                "name":  "美德礼赞 Lv.6",
@@ -2756,7 +2845,7 @@ window.WEAPON_STAT = {
                           "effects":  [
                                           {
                                               "name":  "胜者加冕 Lv.1",
-                                              "text":  "拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e时，造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。友方单位主动攻击前，若目标拥有冷凝类减益时，则造成的冷凝伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，目标拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e僵冷\u003c/span\u003e\u003c/span\u003e时，造成的冷凝伤害提高增加至\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e僵冷:\u003c/span\u003e 无法移动、无法主动位移。冷凝类移动减益。\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                              "text":  "拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e时，造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。友方单位主动攻击前，若目标拥有冷凝类减益时，则造成的冷凝伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，目标拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e僵冷\u003c/span\u003e\u003c/span\u003e时，造成的冷凝伤害提高增加至\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。\n\u003cspan style=\"color:#3487e0\"\u003e僵冷:\u003c/span\u003e 无法移动、无法主动位移。冷凝类移动减益。"
                                           },
                                           {
                                               "name":  "胜者加冕 Lv.2",
@@ -2768,7 +2857,7 @@ window.WEAPON_STAT = {
                                           },
                                           {
                                               "name":  "胜者加冕 Lv.4",
-                                              "text":  "拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e时，造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e16%\u003c/span\u003e。友方单位主动攻击前，若目标拥有冷凝类减益时，则造成的冷凝伤害提高\u003cspan style=\"color:#f26c1c\"\u003e8%\u003c/span\u003e，目标拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e僵冷\u003c/span\u003e\u003c/span\u003e时，造成的冷凝伤害提高增加至\u003cspan style=\"color:#f26c1c\"\u003e16%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。\n\u003cspan style=\"color:#3487e0\"\u003e僵冷:\u003c/span\u003e 无法移动、无法主动位移。冷凝类移动减益。"
+                                              "text":  "拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e时，造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e16%\u003c/span\u003e。友方单位主动攻击前，若目标拥有冷凝类减益时，则造成的冷凝伤害提高\u003cspan style=\"color:#f26c1c\"\u003e8%\u003c/span\u003e，目标拥有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e僵冷\u003c/span\u003e\u003c/span\u003e时，造成的冷凝伤害提高增加至\u003cspan style=\"color:#f26c1c\"\u003e16%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e僵冷:\u003c/span\u003e 无法移动、无法主动位移。冷凝类移动减益。\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
                                           },
                                           {
                                               "name":  "胜者加冕 Lv.5",
@@ -3050,6 +3139,10 @@ window.WEAPON_STAT = {
                                           {
                                               "name":  "重逢采购·军备",
                                               "time":  "2026-09-22 09:00:00 ~ 2026-11-03 08:59:59"
+                                          },
+                                          {
+                                              "name":  "自选采购·军备",
+                                              "time":  "2026-12-15 09:00:00 ~ 2027-01-26 08:59:59"
                                           }
                                       ]
                         },
@@ -3620,11 +3713,11 @@ window.WEAPON_STAT = {
                                              },
                                              {
                                                  "name":  "轨迹巡弋 Lv.2",
-                                                 "text":  "造成击杀时或当自身\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e结束后，主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，至多叠加\u003cspan style=\"color:#f26c1c\"\u003e5层\u003c/span\u003e。叠加至\u003cspan style=\"color:#f26c1c\"\u003e5层\u003c/span\u003e时，主动攻击后获得3格\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。"
+                                                 "text":  "造成击杀时或当自身\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e结束后，主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，至多叠加\u003cspan style=\"color:#f26c1c\"\u003e5层\u003c/span\u003e。叠加至\u003cspan style=\"color:#f26c1c\"\u003e5层\u003c/span\u003e时，主动攻击后获得3格\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。"
                                              },
                                              {
                                                  "name":  "轨迹巡弋 Lv.3",
-                                                 "text":  "造成击杀时或当自身\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e结束后，主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，每次获得\u003cspan style=\"color:#f26c1c\"\u003e2层\u003c/span\u003e，至多叠加\u003cspan style=\"color:#f26c1c\"\u003e6层\u003c/span\u003e。叠加至\u003cspan style=\"color:#f26c1c\"\u003e6层\u003c/span\u003e时，主动攻击后获得3格\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。"
+                                                 "text":  "造成击杀时或当自身\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e结束后，主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e，每次获得\u003cspan style=\"color:#f26c1c\"\u003e2层\u003c/span\u003e，至多叠加\u003cspan style=\"color:#f26c1c\"\u003e6层\u003c/span\u003e。叠加至\u003cspan style=\"color:#f26c1c\"\u003e6层\u003c/span\u003e时，主动攻击后获得3格\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。"
                                              },
                                              {
                                                  "name":  "轨迹巡弋 Lv.4",
@@ -4402,6 +4495,62 @@ window.WEAPON_STAT = {
 
                                           ]
                             },
+    "Weapon_Lisbeth_4":  {
+                             "id":  "Weapon_Lisbeth_4",
+                             "name":  "Kar98K",
+                             "rank":  4,
+                             "tags":  [
+                                          "狙击枪",
+                                          "重型弹"
+                                      ],
+                             "intro":  "与莉丝贝特契合度高的枪械，根据莉丝贝特的战斗方式制作而来，枪身材质性能优越，足以应对目前绝大多数情况。",
+                             "image":  "img/weapon/Weapon_Lisbeth_4_1024.png",
+                             "thumbnail":  "img/weapon/thumb/Weapon_Lisbeth_4_1024.png",
+                             "stats":  {
+                                           "攻击":  "278"
+                                       },
+                             "bond":  {
+                                          "id":  "",
+                                          "name":  "",
+                                          "text":  ""
+                                      },
+                             "trait":  {
+                                           "label":  "特质",
+                                           "text":  "造成伤害时若持有\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e洞察\u003c/span\u003e\u003c/span\u003e，暴击伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e洞察:\u003c/span\u003e 制胜技能的射程增加\u003cspan style=\"color:#f26c1c\"\u003e1格\u003c/span\u003e。增益效果。"
+                                       },
+                             "effects":  [
+                                             {
+                                                 "name":  "凿刻者 Lv.1",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "凿刻者 Lv.2",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e12%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "凿刻者 Lv.3",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e14%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "凿刻者 Lv.4",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e16%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "凿刻者 Lv.5",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e18%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "凿刻者 Lv.6",
+                                                 "text":  "使用普攻后，本回合和下回合造成的伤害提高\u003cspan style=\"color:#f26c1c\"\u003e20%\u003c/span\u003e。"
+                                             }
+                                         ],
+                             "pools":  [
+                                           {
+                                               "name":  "军备提升",
+                                               "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                           }
+                                       ]
+                         },
     "Weapon_Kuro_4":  {
                           "id":  "Weapon_Kuro_4",
                           "name":  "MDR突击步枪",
@@ -4567,6 +4716,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-10-13 09:00:00 ~ 2026-11-03 08:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -5807,6 +5960,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2025-10-21 08:00:00 ~ 2025-11-11 07:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -5871,6 +6028,10 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-04-28 08:00:00 ~ 2026-05-19 07:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -8107,6 +8268,18 @@ window.WEAPON_STAT = {
                                          {
                                              "name":  "军备提升",
                                              "time":  "2026-11-03 09:00:00 ~ 2026-11-24 08:59:59"
+                                         },
+                                         {
+                                             "name":  "军备提升",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                         },
+                                         {
+                                             "name":  "军备提升",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                         },
+                                         {
+                                             "name":  "军备提升",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                          }
                                      ]
                        },
@@ -8419,6 +8592,18 @@ window.WEAPON_STAT = {
                                         {
                                             "name":  "军备提升",
                                             "time":  "2026-11-03 09:00:00 ~ 2026-11-24 08:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
+                                        },
+                                        {
+                                            "name":  "军备提升",
+                                            "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                         }
                                     ]
                       },
@@ -8896,7 +9081,7 @@ window.WEAPON_STAT = {
                              "effects":  [
                                              {
                                                  "name":  "耐行 Lv.1",
-                                                 "text":  "获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e时，精准类主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。"
+                                                 "text":  "获得\u003cspan style=\"color:#3487e0\"\u003e\u003cspan class=\"border-b border-dashed border-blue-500\"\u003e再动\u003c/span\u003e\u003c/span\u003e时，精准类主动技能造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e10%\u003c/span\u003e。\n\n\u003cspan style=\"color:#3487e0\"\u003e再动:\u003c/span\u003e 包含\u003cspan style=\"color:#3487e0\"\u003e行动追加\u003c/span\u003e，\u003cspan style=\"color:#3487e0\"\u003e移动追加\u003c/span\u003e和\u003cspan style=\"color:#3487e0\"\u003e指令追加\u003c/span\u003e。\n\u003cspan style=\"color:#3487e0\"\u003e指令追加:\u003c/span\u003e 可以执行除移动以外的其他指令。\n\u003cspan style=\"color:#3487e0\"\u003e行动追加:\u003c/span\u003e 可以进行一次行动。"
                                              },
                                              {
                                                  "name":  "耐行 Lv.2",
@@ -9119,6 +9304,10 @@ window.WEAPON_STAT = {
                                          {
                                              "name":  "军备提升",
                                              "time":  "2026-11-03 09:00:00 ~ 2026-11-24 08:59:59"
+                                         },
+                                         {
+                                             "name":  "军备提升",
+                                             "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                          }
                                      ]
                        },
@@ -9315,6 +9504,10 @@ window.WEAPON_STAT = {
                                        {
                                            "name":  "军备提升",
                                            "time":  "2026-11-03 09:00:00 ~ 2026-11-24 08:59:59"
+                                       },
+                                       {
+                                           "name":  "军备提升",
+                                           "time":  "2026-12-15 09:00:00 ~ 2027-01-05 08:59:59"
                                        }
                                    ]
                      },
@@ -10378,6 +10571,59 @@ window.WEAPON_STAT = {
 
                                            ]
                              },
+    "Weapon_Lisbeth_3":  {
+                             "id":  "Weapon_Lisbeth_3",
+                             "name":  "旧式Kar98K",
+                             "rank":  3,
+                             "tags":  [
+                                          "狙击枪",
+                                          "重型弹"
+                                      ],
+                             "intro":  "从暗商处采购的廉价武器，膛线略有磨损，标尺也已模糊……建议只进行简单的战斗操作。",
+                             "image":  "img/weapon/Weapon_Lisbeth_3_1024.png",
+                             "thumbnail":  "img/weapon/thumb/Weapon_Lisbeth_3_1024.png",
+                             "stats":  {
+                                           "攻击":  "195"
+                                       },
+                             "bond":  {
+                                          "id":  "",
+                                          "name":  "",
+                                          "text":  ""
+                                      },
+                             "trait":  {
+                                           "label":  "",
+                                           "text":  ""
+                                       },
+                             "effects":  [
+                                             {
+                                                 "name":  "火力武装 Lv.1",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e1%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "火力武装 Lv.2",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e2%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "火力武装 Lv.3",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e3%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "火力武装 Lv.4",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e4%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "火力武装 Lv.5",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e5%\u003c/span\u003e。"
+                                             },
+                                             {
+                                                 "name":  "火力武装 Lv.6",
+                                                 "text":  "造成伤害提高\u003cspan style=\"color:#f26c1c\"\u003e6%\u003c/span\u003e。"
+                                             }
+                                         ],
+                             "pools":  [
+
+                                       ]
+                         },
     "Weapon_Kuro_3":  {
                           "id":  "Weapon_Kuro_3",
                           "name":  "旧式MDR突击步枪",
